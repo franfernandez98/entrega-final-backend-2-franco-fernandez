@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+ <meta charset="UTF-8">
+ <meta name="viewport" content="width=device-width, initial-scale=1.0">
+ <title>Tienda Online</title>
+</head>
+<body>
+ <h1>Bienvenido a la tienda</h1>
+ <button onclick="agregarProducto()">Agregar producto al carrito</button>
+ 
+ <script>
+ function agregarProducto() {
+ fetch('/api/cart', {
+ method: 'POST',
+ headers: {
+ 'Content-Type': 'application/json',
+ 'Authorization': 'Bearer userToken' 
+ },
+ body: JSON.stringify({ productId: 1 })
+ })
+ .then(res => res.json())
+ .then(data => alert(data.message))
+ .catch(err => console.error(err));
+}
+</script>
+</body>
+</html>
